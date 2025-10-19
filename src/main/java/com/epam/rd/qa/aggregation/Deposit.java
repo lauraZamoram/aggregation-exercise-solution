@@ -4,10 +4,10 @@ import java.math.BigDecimal;
 
 public abstract class Deposit {
     // TODO Place your code here
-    private BigDecimal amount;
+    protected final BigDecimal amount;
     private int period;
 
-    protected Deposit(BigDecimal depositAmount, int depositPeriod){
+    public Deposit(BigDecimal depositAmount, int depositPeriod){
         if (depositAmount.compareTo(BigDecimal.ZERO) <= 0 || depositPeriod <= 0 ){
             throw new IllegalArgumentException();
         }else{
