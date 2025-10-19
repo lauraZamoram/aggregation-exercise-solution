@@ -36,7 +36,7 @@ public class Client {
 
     public BigDecimal maxIncome() {
         // TODO Replace throw with your code
-        BigDecimal maxIncome = BigDecimal.ZERO;
+        BigDecimal maxIncome = new BigDecimal(0);
         for (Deposit deposit : deposits) {
             if (deposit != null) {
                 BigDecimal income = deposit.income();
