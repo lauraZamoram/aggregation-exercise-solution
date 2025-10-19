@@ -12,8 +12,8 @@ public class LongDeposit extends Deposit {
     @Override
     public BigDecimal income() {
         BigDecimal income, percentBigDecimal, actualAmounnt;
-        percentBigDecimal = new BigDecimal(0.15);
-        actualAmounnt = super.getAmount();
+        percentBigDecimal = new BigDecimal("0.15");
+        actualAmounnt = super.getAmount().setScale(2, RoundingMode.DOWN);
 
         if (super.getPeriod() <= 6) {
             income = new BigDecimal(0).setScale(2, RoundingMode.DOWN);;
@@ -23,7 +23,7 @@ public class LongDeposit extends Deposit {
             }
             income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.DOWN);
         }
-        return income;
+        return income.setScale(2, RoundingMode.DOWN);
     }
 
 }

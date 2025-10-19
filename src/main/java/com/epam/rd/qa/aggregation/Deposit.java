@@ -1,6 +1,7 @@
 package com.epam.rd.qa.aggregation;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public abstract class Deposit {
     // TODO Place your code here
@@ -11,7 +12,7 @@ public abstract class Deposit {
         if (depositAmount.compareTo(BigDecimal.ZERO) <= 0 || depositPeriod <= 0 ){
             throw new IllegalArgumentException();
         }else{
-            amount =  depositAmount;
+            amount =  depositAmount.setScale(2, RoundingMode.DOWN);
             period = depositPeriod; 
         }  
     }

@@ -12,14 +12,14 @@ public class SpecialDeposit extends Deposit {
     @Override
     public BigDecimal income() {
         BigDecimal income, percentBigDecimal, actualAmounnt;
-        percentBigDecimal = new BigDecimal(0.01);
-        actualAmounnt = super.getAmount();
+        percentBigDecimal = new BigDecimal("0.01");
+        actualAmounnt = super.getAmount().setScale(2, RoundingMode.DOWN);
         for (int i = 1; i <= super.getPeriod(); i++) {
                 actualAmounnt = actualAmounnt.add(percentBigDecimal.multiply(actualAmounnt).multiply(new BigDecimal(i))).setScale(2, RoundingMode.DOWN);
         }       
         income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.DOWN);
 
-        return income; 
+        return income.setScale(2, RoundingMode.DOWN); 
         
     }
 
