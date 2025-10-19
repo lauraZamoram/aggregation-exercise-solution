@@ -31,7 +31,7 @@ public class Client {
                 total = total.add(deposit.income());
             }
         }
-        return total.setScale(2, RoundingMode.DOWN);
+        return total.setScale(2, RoundingMode.UP);
     }
 
     public BigDecimal maxIncome() {
@@ -46,7 +46,7 @@ public class Client {
             }
         }
 
-        return maxIncome.setScale(2, RoundingMode.DOWN);
+        return maxIncome.setScale(2, RoundingMode.UP);
     }
 
     public BigDecimal getIncomeByNumber(int number) {

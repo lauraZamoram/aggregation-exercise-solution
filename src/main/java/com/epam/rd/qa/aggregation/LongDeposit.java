@@ -16,12 +16,12 @@ public class LongDeposit extends Deposit {
         actualAmounnt = super.getAmount();
 
         if (super.getPeriod() <= 6) {
-            income = new BigDecimal(0).setScale(2, RoundingMode.DOWN);;
+            income = new BigDecimal(0);
         } else {
             for (int i = 0; i < (super.getPeriod()-6) ; i++) {
-                actualAmounnt = actualAmounnt.add(percentBigDecimal.multiply(actualAmounnt)).setScale(2,RoundingMode.DOWN);
+                actualAmounnt = actualAmounnt.add(percentBigDecimal.multiply(actualAmounnt));
             }
-            income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.DOWN);
+            income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.UP);
         }
         return income;
     }

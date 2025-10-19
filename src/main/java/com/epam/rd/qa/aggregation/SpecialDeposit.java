@@ -15,9 +15,9 @@ public class SpecialDeposit extends Deposit {
         percentBigDecimal = new BigDecimal(0.01);
         actualAmounnt = super.getAmount();
         for (int i = 1; i <= super.getPeriod(); i++) {
-                actualAmounnt = actualAmounnt.add(percentBigDecimal.multiply(actualAmounnt).multiply(new BigDecimal(i))).setScale(2, RoundingMode.DOWN);
+                actualAmounnt = actualAmounnt.add(percentBigDecimal.multiply(actualAmounnt).multiply(new BigDecimal(i)));
         }       
-        income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.DOWN);
+        income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.UP);
 
         return income; 
         
