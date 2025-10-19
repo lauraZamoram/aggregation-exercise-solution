@@ -21,7 +21,7 @@ public class LongDeposit extends Deposit {
             for (int i = 0; i < (super.getPeriod()-6) ; i++) {
                 actualAmounnt = actualAmounnt.add(percentBigDecimal.multiply(actualAmounnt));
             }
-            income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.UP);
+            income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.HALF_UP);
         }
         return income;
     }
