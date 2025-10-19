@@ -5,7 +5,7 @@ import java.math.RoundingMode;
 
 public class SpecialDeposit extends Deposit {
     // TODO Place your code here
-    protected SpecialDeposit(BigDecimal depositAmount, int depositPeriod ){
+    public SpecialDeposit(BigDecimal depositAmount, int depositPeriod ){
         super(depositAmount, depositPeriod);
     }
 
