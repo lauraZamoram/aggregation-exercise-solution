@@ -25,18 +25,18 @@ public class Client {
 
     public BigDecimal totalIncome() {
         // TODO Replace throw with your code
-        BigDecimal total = new BigDecimal(0);
+        BigDecimal total = new BigDecimal("0.00");
         for (Deposit deposit : deposits) {
             if (deposit != null) {
                 total = total.add(deposit.income());
             }
         }
-        return total.setScale(2, RoundingMode.HALF_UP);
+        return total.setScale(2, RoundingMode.HALF_EVEN);
     }
 
     public BigDecimal maxIncome() {
         // TODO Replace throw with your code
-        BigDecimal maxIncome = new BigDecimal(0);
+        BigDecimal maxIncome = new BigDecimal("0.00");
         for (Deposit deposit : deposits) {
             if (deposit != null) {
                 BigDecimal income = deposit.income();
@@ -46,13 +46,13 @@ public class Client {
             }
         }
 
-        return maxIncome.setScale(2, RoundingMode.HALF_UP);
+        return maxIncome.setScale(2, RoundingMode.HALF_EVEN);
     }
 
     public BigDecimal getIncomeByNumber(int number) {
         // TODO Replace throw with your code
         if(deposits[number] == null || number < 0 || number >= deposits.length){
-            return new BigDecimal(0);
+            return new BigDecimal("0.00");
         }else{
             return deposits[number].income();
         }

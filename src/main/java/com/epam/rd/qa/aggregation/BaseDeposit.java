@@ -12,12 +12,12 @@ public class BaseDeposit extends Deposit{
     @Override
     public BigDecimal income() {
         BigDecimal income, percentBigDecimal, actualAmounnt;
-        percentBigDecimal = new BigDecimal(0.05);
+        percentBigDecimal = new BigDecimal("0.05");
         actualAmounnt = super.getAmount();
         for (int i = 0; i < super.getPeriod(); i++) {
                 actualAmounnt = actualAmounnt.add(percentBigDecimal.multiply(actualAmounnt));
         }       
-        income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.HALF_UP);
+        income = actualAmounnt.subtract(super.getAmount()).setScale(2, RoundingMode.DOWN);
 
         return income; 
         
